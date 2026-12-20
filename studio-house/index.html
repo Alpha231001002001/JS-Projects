@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="Dipanko Misra's interactive studio house. Explore my skills, projects and contact information.">
+  <title>Dipanko Misra · Studio House</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scene.js" defer></script>
+  <script src="portfolio-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="Dipanko Studio House home">
+        <span class="brand-mark" aria-hidden="true">DM<span>.</span></span>
+        <span class="brand-name">Studio House<small>PORTFOLIO / 01</small></span>
+      </a>
+      <div class="header-links">
+        <a href="https://github.com/Alpha231001002001" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/dipanko-misra-a06257354" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="header-contact" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="story" aria-live="polite" aria-atomic="false">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span id="chapter">01 / WELCOME</span></div>
+        <div id="story-content"></div>
+      </section>
+      <section class="stage" aria-label="Interactive 3D studio house">
+        <div class="stage-top"><span class="stage-dot"></span> LIVE DIORAMA <span class="stage-divider">/</span> <span id="scene-name">STUDIO HOUSE</span></div>
+        <div class="scene-wrap" id="scene-wrap">
+          <canvas id="house" aria-label="3D model of a four-room studio house. Use the room navigation to explore."></canvas>
+          <div class="hotspots" id="hotspots">
+            <button class="hotspot" data-room="about"><span>01</span> About</button>
+            <button class="hotspot" data-room="skills"><span>02</span> Skills</button>
+            <button class="hotspot" data-room="projects"><span>03</span> Projects</button>
+            <button class="hotspot" data-room="contact"><span>04</span> Contact</button>
+          </div>
+        </div>
+        <div class="scene-controls">
+          <span class="drag-hint"><span aria-hidden="true">↔</span> Drag to rotate</span>
+          <button id="reset-view" type="button">↺ Reset view</button>
+        </div>
+      </section>
+    </main>
+    <footer class="deck">
+      <nav class="room-nav" aria-label="Portfolio rooms">
+        <a href="#overview" data-room="overview"><span>00</span> Overview</a>
+        <a href="#about" data-room="about"><span>01</span> About</a>
+        <a href="#skills" data-room="skills"><span>02</span> Skills</a>
+        <a href="#projects" data-room="projects"><span>03</span> Projects</a>
+        <a href="#contact" data-room="contact"><span>04</span> Contact</a>
+      </nav>
+      <div class="credit">House concept inspired by <a href="https://github.com/Maxxiiime/KameHousePortfolio" target="_blank" rel="noreferrer">Maxime Guillon ↗</a></div>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Enable JavaScript to explore the house. Contact <a href="mailto:misradipanko@gmail.com">misradipanko@gmail.com</a>.</p></noscript>
+</body>
+</html>
