@@ -1,6 +1,6 @@
 # Dipanko Misra · Creative Developer Portfolio
 
-A scroll-driven portfolio with original procedural 3D artwork. Five featured showcases accompany a complete project index, an About section, a skills guide and contact links.
+A scroll-driven portfolio with original procedural 3D artwork. Featured showcases include Panko Roadways, Misra Performance Gym and interactive games, alongside a complete project index, an About section, a skills guide and contact links.
 
 ## Run locally
 

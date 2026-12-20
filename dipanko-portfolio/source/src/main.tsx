@@ -257,7 +257,7 @@ function App() {
           <div className="visual-halo" aria-hidden="true"/>
           <div className="visual-orbits" aria-hidden="true"><i/><i/><i/></div>
           <div className="figure-frame" aria-hidden="true"><i/><i/><i/><i/></div>
-          <FlowField position={progress} reduced={reduced}/>
+          <FlowField position={progress} reduced={reduced} sceneId={scenes[active].id}/>
           <div className="figure-label top-label"><span>FIG. 0{active+1}</span><span>INTERACTIVE STUDY</span></div>
           <div className="figure-label bottom-label"><span>DIPANKO / MOTION STUDY</span><span>3D RENDER</span></div>
         </div>

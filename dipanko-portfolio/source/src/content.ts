@@ -11,6 +11,20 @@ const repo = 'https://github.com/Alpha231001002001/JS-Projects'
 
 export const projects = [
   {
+    id: 'panko-roadways', title: 'Panko Roadways', type: 'Full-stack coach booking',
+    description: 'A responsive intercity coach booking platform with an interactive coach showroom, route and date search, seat selection, fare calculation and printable demo tickets backed by a Node.js API.',
+    stack: ['JavaScript', 'HTML5 Canvas', 'CSS', 'Node.js', 'REST API'],
+    demo: 'https://panko-roadways.onrender.com',
+    source: 'https://github.com/Alpha231001002001/panko-roadways-3d-booking',
+  },
+  {
+    id: 'misra-performance-gym', title: 'Misra Performance Gym', type: 'Full-stack e-commerce',
+    description: 'A responsive gym equipment storefront with a scroll-controlled 3D gym tour, product catalog, cart and checkout, order tracking, nutrition planning and membership inquiries.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'SQLite', 'PostgreSQL', 'Three.js'],
+    demo: 'https://misra-performance-gym.onrender.com',
+    source: 'https://github.com/Alpha231001002001/misra-performance-gym',
+  },
+  {
     id: 'dune-circuit', title: 'Dune Circuit', type: 'Arcade driving game',
     description: 'A responsive driving game with smooth lane steering, procedural traffic, collectibles and persistent high scores.',
     stack: ['JavaScript', 'HTML5 Canvas', 'CSS'],
@@ -88,7 +102,7 @@ export const projects = [
   },
 ]
 
-export const featured = projects.slice(0, 5)
+export const featured = projects.slice(0, 7)
 
 export const scenes = [
   { id: 'home', label: 'Introduction' },

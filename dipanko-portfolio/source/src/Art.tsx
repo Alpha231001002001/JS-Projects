@@ -19,6 +19,35 @@ export function ScrollIcon() {
   </svg>
 }
 
+export function BusFallback() {
+  return <svg viewBox="0 0 500 440" className="sculpture-fallback" aria-hidden="true">
+    <defs>
+      <linearGradient id="coach-body" x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#b9b8ff"/><stop offset=".55" stopColor="#777fe8"/><stop offset="1" stopColor="#4657a4"/>
+      </linearGradient>
+      <linearGradient id="coach-glass" x1="0" y1="0" x2="1" y2="1">
+        <stop stopColor="#526aa2"/><stop offset=".5" stopColor="#22375f"/><stop offset="1" stopColor="#162847"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="251" cy="316" rx="205" ry="52" transform="rotate(-8 251 316)" fill="none" stroke="#73e4f4" opacity=".55"/>
+    <g stroke="#aebfff" strokeWidth="2" strokeLinejoin="round">
+      <path d="M54 174 333 122 427 157 147 211Z" fill="#a4a7f4"/>
+      <path d="M54 174 147 211 147 308 54 267Z" fill="#5d6ac2"/>
+      <path d="M147 211 427 157 427 249 147 308Z" fill="url(#coach-body)"/>
+      <path d="M155 215 418 165 418 204 155 256Z" fill="url(#coach-glass)"/>
+      <path d="M63 184 137 213 137 253 63 222Z" fill="url(#coach-glass)"/>
+      {[0,1,2,3,4,5].map(i=><path key={i} d={`M${187+i*37} ${209-i*7} v39`} stroke="#aebfff" strokeWidth="3"/>)}
+      <path d="M153 265 420 212" stroke="#73e4f4" strokeWidth="4"/>
+      <path d="M158 281 417 230" stroke="#d2d9ff" strokeWidth="3"/>
+      <path d="M66 244 81 250 81 260 66 254Z" fill="#73e4f4"/>
+      <path d="M117 263 134 270 134 280 117 273Z" fill="#73e4f4"/>
+      {[202,375].map((x,i)=><g key={x} transform={`translate(${x} ${i?257:291}) rotate(-10)`}>
+        <ellipse rx="16" ry="23" fill="#19233d"/><ellipse rx="9" ry="14" fill="#859acb"/><ellipse rx="4" ry="7" fill="#27395c"/>
+      </g>)}
+    </g>
+  </svg>
+}
+
 export function SculptureFallback() {
   return <svg viewBox="0 0 500 440" className="sculpture-fallback" aria-hidden="true">
     <defs>

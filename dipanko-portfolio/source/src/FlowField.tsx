@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { gsap } from 'gsap'
-import { SculptureFallback } from './Art'
+import { BusFallback, SculptureFallback } from './Art'
+import { featured } from './content'
 
 const ink = 0x283666
 const violet = 0x9b9cff
@@ -200,7 +201,70 @@ function envelope() {
   return g
 }
 
-export function FlowField({ position, reduced }: { position: React.RefObject<number>; reduced: boolean }) {
+function coach() {
+  const g=new THREE.Group()
+  const body=glass(0x777fe8,.98), windows=glass(0x20386a,.97)
+  const trim=new THREE.MeshStandardMaterial({color:0xb7dce9,metalness:.7,roughness:.24})
+  const dark=new THREE.MeshStandardMaterial({color:0x19233d,metalness:.25,roughness:.65})
+  const light=new THREE.MeshBasicMaterial({color:0xa0ecfa})
+  const red=new THREE.MeshBasicMaterial({color:0xf28d9d})
+  const box=(size:[number,number,number], at:[number,number,number], mat:THREE.Material, radius=.04)=>{
+    const mesh=new THREE.Mesh(new RoundedBoxGeometry(...size,4,radius),mat)
+    mesh.position.set(...at);g.add(mesh);return mesh
+  }
+  box([3.65,1.2,.98],[0,0,0],body,.15)
+  box([3.46,.15,.87],[-.04,.62,0],trim,.07)
+  box([3.4,.18,.87],[0,-.61,0],dark,.06)
+  box([1.05,.1,.56],[-.45,.73,0],body,.05)
+  for(const side of [-1,1]) {
+    const z=side*.495
+    box([3.18,.48,.035],[-.08,.25,z],windows,.045)
+    for(let i=0;i<7;i++) {
+      box([.027,.46,.044],[-1.48+i*.46,.25,z+side*.014],trim,.01)
+    }
+    box([3.32,.035,.04],[-.04,-.06,z],light,.015)
+    const stripe=box([2.8,.065,.035],[-.12,-.28,z],trim,.02)
+    stripe.rotation.z=.035
+    for(let i=0;i<4;i++) box([.015,.19,.026],[-.72+i*.55,-.43,z],dark,.007)
+    for(const x of [-1.2,1.18]) {
+      const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.255,.255,.15,32),dark)
+      wheel.rotation.x=Math.PI/2;wheel.position.set(x,-.55,side*.49);g.add(wheel)
+      const hub=new THREE.Mesh(new THREE.CylinderGeometry(.145,.145,.16,24),trim)
+      hub.rotation.x=Math.PI/2;hub.position.copy(wheel.position);g.add(hub)
+      const cap=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.17,16),dark)
+      cap.rotation.x=Math.PI/2;cap.position.copy(wheel.position);g.add(cap)
+    }
+    box([.15,.035,.19],[1.57,.34,side*.55],trim,.015)
+    box([.13,.22,.07],[1.62,.23,side*.64],dark,.035)
+    box([.17,.09,.035],[-1.72,-.2,z],red,.02)
+    box([.06,.12,.27],[1.82,-.23,side*.3],light,.025)
+  }
+  const windshield=box([.045,.54,.79],[1.805,.23,0],windows,.035)
+  windshield.rotation.z=.15
+  box([.05,.035,.83],[1.84,-.06,0],trim,.015)
+  box([.06,.12,.7],[1.83,-.44,0],dark,.025)
+  box([.035,.41,.77],[-1.82,.24,0],windows,.025)
+  const route=new THREE.EllipseCurve(0,0,2.25,.92,0,Math.PI*2,false,0)
+  const points=route.getPoints(120).map(p=>new THREE.Vector3(p.x,-.87,p.y))
+  g.add(tube(points,.009,ice,true))
+  return g
+}
+
+function dumbbell() {
+  const g=new THREE.Group()
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.35,24),glass(ice,.95))
+  bar.rotation.z=Math.PI/2;g.add(bar)
+  for(const side of [-1,1]) for(let i=0;i<3;i++) {
+    const geo=new RoundedBoxGeometry(.24,1.12-i*.15,1.12-i*.15,4,.12)
+    const plate=new THREE.Mesh(geo,glass(i===0?violet:ink,.95))
+    plate.position.x=side*(.7+i*.24)
+    g.add(plate,edges(geo,soft,.55))
+  }
+  g.rotation.z=.22
+  return g
+}
+
+export function FlowField({ position, reduced, sceneId }: { position: React.RefObject<number>; reduced: boolean; sceneId: string }) {
   const host=useRef<HTMLDivElement>(null)
   const [ready,setReady]=useState(false)
   useEffect(()=>{
@@ -223,7 +287,12 @@ export function FlowField({ position, reduced }: { position: React.RefObject<num
     lights.forEach(([color,power,x,y,z])=>{
       const l=new THREE.PointLight(color,power,20); l.position.set(x,y,z); scene.add(l)
     })
-    const objects=[sculpture(),circuit(),particles(),stack(),pads(),galaxy(),orbit(),new THREE.Group(),new THREE.Group(),envelope()]
+    const artwork: Record<string,()=>THREE.Group> = {
+      'panko-roadways':coach, 'misra-performance-gym':dumbbell, 'dune-circuit':circuit,
+      'text-creator':particles, 'stack-game':stack, 'simon-memory':pads, '3d-galaxy':galaxy,
+    }
+    const objects=[sculpture(),...featured.map(p=>(artwork[p.id]??orbit)()),new THREE.Group(),new THREE.Group(),new THREE.Group(),envelope()]
+    const sceneIds=['home',...featured.map(p=>p.id),'all-projects','about','skills','contact']
     objects.forEach(g=>scene.add(g))
     const grid=new THREE.GridHelper(7,28,0x5265aa,0x394b85)
     const gridMat=grid.material as THREE.Material
@@ -264,7 +333,7 @@ export function FlowField({ position, reduced }: { position: React.RefObject<num
         g.scale.setScalar(1.25+.3*weight)
         g.position.y=(1-weight)*.22+(reduced?0:Math.sin(elapsed*.8+i)*.055)
         g.rotation.y=(reduced?0:Math.sin(elapsed*.35+i)*.13)+(1-weight)*.18
-        g.rotation.x=i===1||i===4||i===5 ? .25 : 0
+        g.rotation.x=['dune-circuit','simon-memory','3d-galaxy'].includes(sceneIds[i]) ? .25 : 0
         bases[i].forEach((opacity,mat)=>{mat.opacity=opacity*weight; mat.depthWrite=weight>.95})
         g.userData.update?.(elapsed)
       })
@@ -283,5 +352,5 @@ export function FlowField({ position, reduced }: { position: React.RefObject<num
       renderer.dispose(); renderer.domElement.remove()
     }
   },[reduced,position])
-  return <div className="three-host" ref={host} aria-hidden="true">{!ready && <SculptureFallback/>}</div>
+  return <div className="three-host" ref={host} aria-hidden="true">{!ready && (sceneId==='panko-roadways'?<BusFallback/>:<SculptureFallback/>)}</div>
 }
