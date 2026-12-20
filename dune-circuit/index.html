@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b27">
+  <title>Dune Circuit | Dipanko Misra</title>
+  <link rel="stylesheet" href="i.css">
+  <script src="i.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand"><p class="eyebrow">Arcade driving series</p><h1>Dune Circuit</h1></div>
+      <button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button>
+    </header>
+    <section class="dashboard" aria-label="Run statistics">
+      <div><span>Distance</span><strong id="distance">0 m</strong></div>
+      <div><span>Score</span><strong id="score">0</strong></div>
+      <div><span>Cells</span><strong id="cells">0</strong></div>
+      <div><span>Best</span><strong id="best">0</strong></div>
+    </section>
+    <section class="stage" aria-label="Dune Circuit game">
+      <canvas id="game" width="960" height="560" aria-label="Top-down desert highway. Use left and right arrow keys or A and D to steer."></canvas>
+      <div id="panel" class="panel">
+        <div class="card">
+          <p id="kicker" class="eyebrow">Desert highway</p>
+          <h2 id="panelTitle">Ready to ride?</h2>
+          <p id="panelText">Change lanes to dodge traffic and collect energy cells along the route.</p>
+          <button id="primary" class="primary" type="button">Start run</button>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <div class="steering" aria-label="Steering controls">
+        <button id="left" type="button" aria-label="Steer left">← <span>Left</span></button>
+        <button id="right" type="button" aria-label="Steer right"><span>Right</span> →</button>
+      </div>
+      <button id="pause" class="quiet" type="button" disabled>Pause</button>
+    </div>
+    <footer>
+      <p>Steer with ← → or A / D. Pause with Space or P. On touch screens, swipe or use the buttons.</p>
+      <p>Created by <strong>Dipanko Misra</strong></p>
+    </footer>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
