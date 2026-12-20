@@ -1,6 +1,6 @@
 # Dipanko Misra · Creative Developer Portfolio
 
-A scroll-driven portfolio with original procedural 3D artwork. It presents five projects from Dipanko Misra’s résumé, a profile and contact links.
+A scroll-driven portfolio with original procedural 3D artwork. Five featured showcases accompany a complete project index, an About section, a skills guide and contact links.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ~~~
 
-Open the address printed by Vite. Use the wheel, touch scroll, chapter buttons or left and right arrow keys to explore.
+Open the address printed by Vite. Explore with the scroll wheel, touch, chapter buttons or left and right arrow keys. Project, About and Skills panels scroll independently.
 
 ## Build
 
@@ -17,10 +17,10 @@ Open the address printed by Vite. Use the wheel, touch scroll, chapter buttons o
 npm run build
 ~~~
 
-The build produces a self-contained `dist/index.html` with JavaScript, styles and fonts embedded. It can be opened directly or uploaded to a static host. Project and social links open their respective external sites.
+The build produces a self-contained `dist/index.html` with JavaScript, styles and fonts embedded.
 
 ## Edit
 
-Update the profile links and project descriptions in `src/content.ts`. The profile text is in `src/main.tsx`. Visual styles are in `src/style.css` and the original 3D scenes are in `src/FlowField.tsx`.
+Update projects, profile links and skill groups in `src/content.ts`. About and coursework text are in `src/main.tsx`. Styles are in `src/style.css` and the procedural 3D scenes are in `src/FlowField.tsx`.
 
-Created for Dipanko Misra. The portfolio uses the contact address and project links listed in the supplied résumé. No accounts or hosting services were created.
+Created for Dipanko Misra. Project descriptions and education details are based on the supplied résumé and GitHub projects.

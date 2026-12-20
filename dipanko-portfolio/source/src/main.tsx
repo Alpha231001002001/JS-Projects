@@ -4,8 +4,17 @@ import { gsap } from 'gsap'
 import Lenis from 'lenis'
 import { Arrow, Monogram, ScrollIcon } from './Art'
 import { FlowField } from './FlowField'
-import { owner, projects, scenes } from './content'
+import { owner, projects, featured, scenes, skillGroups } from './content'
 import './style.css'
+
+const sceneIndex = (id: string) => scenes.findIndex(s => s.id === id)
+const number = (n: number) => String(n).padStart(2, '0')
+const sceneCount = number(scenes.length)
+const workIndex = sceneIndex('all-projects')
+const aboutIndex = sceneIndex('about')
+const skillsIndex = sceneIndex('skills')
+const contactIndex = sceneIndex('contact')
+const isReading = (i: number) => [workIndex, aboutIndex, skillsIndex].includes(i)
 
 function useReducedMotion() {
   const [reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -25,7 +34,7 @@ function Header({ active, go }: { active: number; go: (index:number)=>void }) {
     window.addEventListener('keydown',close)
     return ()=>window.removeEventListener('keydown',close)
   },[])
-  const links=[{label:'Selected work',index:1},{label:'About',index:6},{label:'Contact',index:7}]
+  const links=[{label:'Projects',index:workIndex},{label:'About',index:aboutIndex},{label:'Skills',index:skillsIndex},{label:'Contact',index:contactIndex}]
   const visit=(i:number)=>{setMenu(false);go(i)}
   return <header className="site-header">
     <a className="identity" href="#home" onClick={e=>{e.preventDefault();visit(0)}} aria-label="Dipanko Misra, home">
@@ -33,10 +42,10 @@ function Header({ active, go }: { active: number; go: (index:number)=>void }) {
     </a>
     <nav className={`main-nav ${menu?'is-open':''}`} aria-label="Main navigation">
       {links.map(l=><a key={l.index} href={`#${scenes[l.index].id}`}
-        className={(l.index===1?active>=1&&active<=5:active===l.index)?'active':''}
+        className={(l.index===workIndex?active>=1&&active<=workIndex:active===l.index)?'active':''}
         onClick={e=>{e.preventDefault();visit(l.index)}}>{l.label}</a>)}
     </nav>
-    <a className="header-contact" href="#contact" onClick={e=>{e.preventDefault();visit(7)}}>Let’s talk <Arrow diagonal/></a>
+    <a className="header-contact" href="#contact" onClick={e=>{e.preventDefault();visit(contactIndex)}}>Let’s talk <Arrow diagonal/></a>
     <button className="menu-button" aria-label={menu?'Close navigation':'Open navigation'} aria-expanded={menu}
       onClick={()=>setMenu(!menu)}><i/><i/></button>
   </header>
@@ -54,20 +63,20 @@ function Action({ children, href, onClick, external=false, secondary=false }: {
 
 function Intro({ go }: { go:(i:number)=>void }) {
   return <>
-    <div className="eyebrow"><span className="status-dot"/> PORTFOLIO <i/> 01 / 08</div>
+    <div className="eyebrow"><span className="status-dot"/> PORTFOLIO <i/> 01 / {sceneCount}</div>
     <h1 className="name-title">Dipanko<br/><em>Misra.</em></h1>
     <p className="lead">Creative developer &amp; ECE undergraduate building interactive digital experiences.</p>
     <div className="actions">
-      <Action href="#dune-circuit" onClick={()=>go(1)}>Explore my work</Action>
-      <Action href="#about" onClick={()=>go(6)} secondary>About me</Action>
+      <Action href="#all-projects" onClick={()=>go(workIndex)}>Explore my work</Action>
+      <Action href="#about" onClick={()=>go(aboutIndex)} secondary>About me</Action>
     </div>
   </>
 }
 
 function Project({ index, go }: { index:number; go:(i:number)=>void }) {
-  const p=projects[index]
+  const p=featured[index]
   return <>
-    <div className="eyebrow"><span className="status-dot"/> SELECTED WORK <i/> 0{index+1} / 05</div>
+    <div className="eyebrow"><span className="status-dot"/> SELECTED WORK <i/> {number(index+1)} / {number(featured.length)}</div>
     <h2 className="scene-title">{p.title}<em>.</em></h2>
     <div className="project-type">{p.type}</div>
     <p className="lead">{p.description}</p>
@@ -76,28 +85,85 @@ function Project({ index, go }: { index:number; go:(i:number)=>void }) {
       <Action href={p.demo} external>Live demo</Action>
       <Action href={p.source} external secondary>Source code</Action>
     </div>
-    <button className="next-link" onClick={()=>go(index+2)}>Next {index===4?'section':'project'} <Arrow/></button>
+    <button className="next-link" onClick={()=>go(index+2)}>{index===featured.length-1?'All projects':'Next project'} <Arrow/></button>
+  </>
+}
+
+function AllProjects({ go }: { go:(i:number)=>void }) {
+  return <>
+    <div className="eyebrow"><span className="status-dot"/> PROJECT INDEX <i/> {number(workIndex+1)} / {sceneCount}</div>
+    <h2 className="scene-title">All projects<em>.</em></h2>
+    <p className="lead">Explore {projects.length} games, visual experiments and web tools. Each project includes a demo and its source.</p>
+    <button className="next-link" onClick={()=>go(1)}>View featured work <Arrow/></button>
+    <button className="next-link" onClick={()=>go(aboutIndex)}>About me <Arrow/></button>
   </>
 }
 
 function About({ go }: { go:(i:number)=>void }) {
   return <>
-    <div className="eyebrow"><span className="status-dot"/> PROFILE <i/> 07 / 08</div>
+    <div className="eyebrow"><span className="status-dot"/> PROFILE <i/> {number(aboutIndex+1)} / {sceneCount}</div>
     <h2 className="scene-title">About me<em>.</em></h2>
-    <p className="lead">I’m Dipanko Misra, an Electronics and Communication Engineering undergraduate at Techno India University.</p>
-    <p className="detail-copy">I work with Java, JavaScript and full-stack web tools, with a particular interest in interactive 3D interfaces.</p>
-    <div className="tags">{['React','Node.js','Three.js','GSAP','Java'].map(s=><span key={s}>{s}</span>)}</div>
+    <p className="lead">I’m Dipanko Misra, an ECE undergraduate and developer interested in full-stack web development, Java and interactive graphics.</p>
     <div className="actions">
       <Action href={owner.github} external>GitHub</Action>
       <Action href={owner.linkedin} external secondary>LinkedIn</Action>
     </div>
-    <button className="next-link" onClick={()=>go(7)}>Get in touch <Arrow/></button>
+    <button className="next-link" onClick={()=>go(skillsIndex)}>Explore my skills <Arrow/></button>
   </>
+}
+
+function Skills({ go }: { go:(i:number)=>void }) {
+  return <>
+    <div className="eyebrow"><span className="status-dot"/> TOOLKIT <i/> {number(skillsIndex+1)} / {sceneCount}</div>
+    <h2 className="scene-title">My skills<em>.</em></h2>
+    <p className="lead">My toolkit spans programming, responsive interfaces, APIs, databases and 3D graphics. Here’s how I group the technologies I’ve studied and used.</p>
+    <button className="next-link" onClick={()=>go(contactIndex)}>Get in touch <Arrow/></button>
+  </>
+}
+
+function ReadingPanel({ active }: { active:number }) {
+  if (!isReading(active)) return null
+  return <section className="reading-area" data-lenis-prevent tabIndex={0} aria-label={scenes[active].label}>
+    {active===workIndex && <div className="project-list">
+      {projects.map((p,i)=><article className="project-card" key={p.id}>
+        <div className="card-kicker">{number(i+1)} / {p.type}</div>
+        <h3>{p.title}</h3>
+        <p>{p.description}</p>
+        <div className="card-links">
+          <a href={p.demo} target="_blank" rel="noreferrer">Live demo <Arrow diagonal/></a>
+          <a href={p.source} target="_blank" rel="noreferrer">Source code <Arrow diagonal/></a>
+        </div>
+      </article>)}
+    </div>}
+    {active===aboutIndex && <div className="profile-list">
+      <article className="profile-card">
+        <div className="card-kicker">Education</div>
+        <h3>Electronics &amp; Communication Engineering</h3>
+        <p>B.Tech at Techno India University, 2023–present. My studies cover digital electronics, communication systems and basic electronics concepts.</p>
+      </article>
+      <article className="profile-card">
+        <div className="card-kicker">Development interests</div>
+        <h3>Interactive web experiences</h3>
+        <p>I build browser projects ranging from games and 3D visualizations to API-based tools. I enjoy working on the interaction between a clear interface and the logic behind it.</p>
+      </article>
+      <article className="profile-card">
+        <div className="card-kicker">Coursework</div>
+        <h3>Full-stack development &amp; Java</h3>
+        <p>I completed Apna College Delta full-stack web development and Alpha Java and data structures and algorithms coursework.</p>
+      </article>
+    </div>}
+    {active===skillsIndex && <div className="skill-list">
+      {skillGroups.map(group=><article className="skill-card" key={group.title}>
+        <h3>{group.title}</h3>
+        <div className="tags">{group.items.map(item=><span key={item}>{item}</span>)}</div>
+      </article>)}
+    </div>}
+  </section>
 }
 
 function Contact() {
   return <>
-    <div className="eyebrow"><span className="status-dot"/> CONTACT <i/> 08 / 08</div>
+    <div className="eyebrow"><span className="status-dot"/> CONTACT <i/> {number(contactIndex+1)} / {sceneCount}</div>
     <h2 className="scene-title">Let’s talk<em>.</em></h2>
     <p className="lead">For project collaborations, development opportunities or a conversation, send me an email.</p>
     <a className="email-address" href={`mailto:${owner.email}`}>{owner.email} <Arrow diagonal/></a>
@@ -160,7 +226,7 @@ function App() {
       goRef.current(i<0?0:i,false)
     }
     const keys=(e:KeyboardEvent)=>{
-      if(e.altKey||e.ctrlKey||e.metaKey || (e.target as HTMLElement).matches('input,textarea')) return
+      if(e.altKey||e.ctrlKey||e.metaKey || (e.target as HTMLElement).closest('input,textarea,select,[data-lenis-prevent]')) return
       if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
         e.preventDefault();goRef.current(activeRef.current+(e.key==='ArrowRight'?1:-1))
       }
@@ -179,15 +245,15 @@ function App() {
     <div className="fixed-stage">
       <div className="atmosphere" aria-hidden="true"/>
       <Header active={active} go={go}/>
-      <main className="stage-body">
+      <main className={`stage-body ${isReading(active)?'is-reading':''}`}>
         <div className="copy-area">
           {scenes.map((s,i)=><div key={s.id} ref={el=>{panels.current[i]=el}}
             className={`scene-copy ${i===0?'intro-copy':''}`} aria-hidden={active!==i} inert={active!==i}
             style={{opacity:i===0?1:0,visibility:i===0?'visible':'hidden'}}>
-            {i===0?<Intro go={go}/>:i<=5?<Project index={i-1} go={go}/>:i===6?<About go={go}/>:<Contact/>}
+            {i===0?<Intro go={go}/>:i<workIndex?<Project index={i-1} go={go}/>:i===workIndex?<AllProjects go={go}/>:i===aboutIndex?<About go={go}/>:i===skillsIndex?<Skills go={go}/>:<Contact/>}
           </div>)}
         </div>
-        <div className="visual-area">
+        <div className="visual-area" aria-hidden={isReading(active)}>
           <div className="visual-halo" aria-hidden="true"/>
           <div className="visual-orbits" aria-hidden="true"><i/><i/><i/></div>
           <div className="figure-frame" aria-hidden="true"><i/><i/><i/><i/></div>
@@ -195,18 +261,19 @@ function App() {
           <div className="figure-label top-label"><span>FIG. 0{active+1}</span><span>INTERACTIVE STUDY</span></div>
           <div className="figure-label bottom-label"><span>DIPANKO / MOTION STUDY</span><span>3D RENDER</span></div>
         </div>
+        <ReadingPanel key={active} active={active}/>
       </main>
       <footer className="stage-footer">
         <div className="footer-top">
-          <button className="scroll-hint" onClick={()=>go(active===7?0:active+1)}>
-            <ScrollIcon/><span>{active===7?'Back to start':'Scroll to explore'}</span>
+          <button className="scroll-hint" onClick={()=>go(active===scenes.length-1?0:active+1)}>
+            <ScrollIcon/><span>{active===scenes.length-1?'Back to start':'Scroll to explore'}</span>
           </button>
-          <span className="current-label" aria-live="polite"><b>0{active+1}</b> / 08 <i/> {scenes[active].label}</span>
+          <span className="current-label" aria-live="polite"><b>{number(active+1)}</b> / {sceneCount} <i/> {scenes[active].label}</span>
         </div>
         <nav className="scene-nav" aria-label="Portfolio chapters">
           <div className="progress-track" aria-hidden="true"><div ref={bar}/></div>
           {scenes.map((s,i)=><button key={s.id} onClick={()=>go(i)} aria-label={`Go to ${s.label}`} aria-current={active===i?'step':undefined}>
-            <span>0{i+1}</span><i/>
+            <span>{number(i+1)}</span><i/>
           </button>)}
         </nav>
         <div className="credit"><span>Designed &amp; developed by <b>Dipanko Misra</b></span><span>Creative portfolio</span></div>

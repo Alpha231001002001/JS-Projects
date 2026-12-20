@@ -223,7 +223,7 @@ export function FlowField({ position, reduced }: { position: React.RefObject<num
     lights.forEach(([color,power,x,y,z])=>{
       const l=new THREE.PointLight(color,power,20); l.position.set(x,y,z); scene.add(l)
     })
-    const objects=[sculpture(),circuit(),particles(),stack(),pads(),galaxy(),orbit(),envelope()]
+    const objects=[sculpture(),circuit(),particles(),stack(),pads(),galaxy(),orbit(),new THREE.Group(),new THREE.Group(),envelope()]
     objects.forEach(g=>scene.add(g))
     const grid=new THREE.GridHelper(7,28,0x5265aa,0x394b85)
     const gridMat=grid.material as THREE.Material
