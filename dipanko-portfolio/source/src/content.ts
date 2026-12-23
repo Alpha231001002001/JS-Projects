@@ -11,6 +11,13 @@ const repo = 'https://github.com/Alpha231001002001/JS-Projects'
 
 export const projects = [
   {
+    id: 'dipanko-storm-run', title: "Dipanko's Storm Run", type: '3D maritime game',
+    description: 'A playable WebGL 2 fishing-boat game with procedural ocean swells, storm weather, a rotating lighthouse, two cameras and collision-based restarts.',
+    stack: ['JavaScript', 'WebGL 2', 'GLSL', 'HTML', 'CSS'],
+    demo: 'https://alpha231001002001.github.io/dipanko-storm-run/',
+    source: 'https://github.com/Alpha231001002001/dipanko-storm-run',
+  },
+  {
     id: 'panko-roadways', title: 'Panko Roadways', type: 'Full-stack coach booking',
     description: 'A responsive intercity coach booking platform with an interactive coach showroom, route and date search, seat selection, fare calculation and printable demo tickets backed by a Node.js API.',
     stack: ['JavaScript', 'HTML5 Canvas', 'CSS', 'Node.js', 'REST API'],
@@ -102,7 +109,7 @@ export const projects = [
   },
 ]
 
-export const featured = projects.slice(0, 7)
+export const featured = projects.slice(0, 8)
 
 export const scenes = [
   { id: 'home', label: 'Introduction' },

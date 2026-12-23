@@ -7,7 +7,7 @@
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #243443; background: #e7edf0; font: 10.5pt/1.38 Arial, Helvetica, sans-serif; }
+  body { margin: 0; color: #243443; background: #e7edf0; font: 10.5pt/1.29 Arial, Helvetica, sans-serif; }
   .page { position: relative; width: 210mm; min-height: 297mm; margin: 12px auto; padding: 0 16mm 15mm; background: white; box-shadow: 0 3px 16px #20374722; }
   header { margin: 0 -16mm 14pt; padding: 19pt 16mm 16pt; color: #f7f1e9; background: #173347; border-bottom: 4pt solid #d68859; }
   h1, h2, h3, p { margin: 0; }
@@ -16,7 +16,7 @@
   .contact { font-size: 9.5pt; margin: 3pt 0; }
   a { color: #176174; text-decoration: none; }
   header a { color: #bce8de; }
-  section { margin: 13pt 0 0; }
+  section { margin: 10pt 0 0; }
   h2 { color: #176174; font-size: 12pt; text-transform: uppercase; letter-spacing: 1pt; padding: 0 0 4pt 7pt; border-left: 3pt solid #d68859; border-bottom: .7pt solid #b7cbd2; margin-bottom: 6pt; }
   .skill { margin: 3pt 0; }
   strong, h3, .degree { color: #173347; }
@@ -31,10 +31,17 @@
   @media print { body { background: white; } .page { margin: 0; box-shadow: none; break-after: page; } .page:last-child { break-after: auto; } }
   @media screen and (max-width: 800px) { .page { width: 100%; min-height: 0; margin: 0; padding-bottom: 20pt; } footer { position: static; margin-top: 14pt; } }
 @media print { .web-nav { display: none; } }
+@media print {
+  .web-nav { display: none; }
+  .page { padding-bottom: 9mm; }
+  header { padding: 14pt 16mm 11pt; }
+  .skill { margin: 2pt 0; }
+  article { margin-bottom: 4pt; padding-bottom: 2pt; }
+}
 </style>
 </head>
 <body>
-<nav class="web-nav" style="padding:10px 16px;text-align:center;background:#173347"><a style="color:#bce8de" href="Dipanko_Misra_Resume_Updated.pdf">Download resume PDF</a></nav>
+<nav class="web-nav" style="padding:10px 16px;text-align:center;background:#173347"><a style="color:#bce8de" href="Dipanko_Misra_Resume_final.pdf">Download updated resume PDF</a> · <a style="color:#bce8de" href="Dipanko_Misra_Resume_final.html">Updated one-page resume</a></nav>
 
 <div class="page">
   <header>
@@ -62,6 +69,11 @@
   <section>
     <h2>Selected Projects</h2>
     <article>
+      <h3>Dipanko's Storm Run <span class="stack">| JavaScript · WebGL 2 · GLSL · HTML · CSS</span></h3>
+      <p class="detail">Built a playable 3D maritime game with procedural ocean and storm effects, a rotating lighthouse, two cameras, harbour checkpoints and collision-triggered restarts.</p>
+      <p class="links"><a href="https://alpha231001002001.github.io/dipanko-storm-run/">Live demo</a> | <a href="https://github.com/Alpha231001002001/dipanko-storm-run">GitHub source</a></p>
+    </article>
+    <article>
       <h3>Dune Circuit <span class="stack">| JavaScript · HTML5 Canvas · CSS</span></h3>
       <p class="detail">Built a responsive arcade driving game with smooth lane steering, traffic generation, collectible cells, touch controls, pause and restart, and persistent high scores.</p>
       <p class="links"><a href="https://alpha231001002001.github.io/JS-Projects/dune-circuit/">Live demo</a> | <a href="https://github.com/Alpha231001002001/JS-Projects/tree/main/dune-circuit">GitHub source</a></p>
@@ -76,24 +88,26 @@
       <p class="detail">Developed a physics-based stacking game with overlap detection, block trimming, falling overhangs, score tracking and reset controls.</p>
       <p class="links"><a href="https://alpha231001002001.github.io/stack-game/">Live demo</a> | <a href="https://github.com/Alpha231001002001/stack-game">GitHub source</a></p>
     </article>
+
     <article>
       <h3>Simon Memory Game <span class="stack">| JavaScript · HTML · CSS</span></h3>
       <p class="detail">Built a responsive memory game that generates color sequences, accepts keyboard and pad input, and advances after correct repeats.</p>
       <p class="links"><a href="https://alpha231001002001.github.io/simon-game/">Live demo</a> | <a href="https://github.com/Alpha231001002001/simon-game">GitHub source</a></p>
     </article>
-</section>
+  </section>
   <footer>Dipanko Misra | Resume | 1 / 2</footer>
 </div>
 <div class="page">
   <p class="running">Dipanko Misra | Projects &amp; Education</p>
   <section>
     <h2>Additional Projects</h2>
+
     <article>
       <h3>Currency Converter <span class="stack">| JavaScript · HTML · CSS · REST API</span></h3>
       <p class="detail">Integrated an exchange-rate API with asynchronous requests, currency selection, amount validation and error handling.</p>
       <p class="links"><a href="https://alpha231001002001.github.io/JS-Projects/currency-converter/h.html">Live demo</a> | <a href="https://github.com/Alpha231001002001/JS-Projects/tree/main/currency-converter">GitHub source</a></p>
     </article>
-  
+
     <article>
       <h3>Interactive 3D Galaxy <span class="stack">| HTML · CSS · JavaScript</span></h3>
       <p class="detail">Created an animated galaxy visualization with an interactive control panel.</p>

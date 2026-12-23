@@ -201,6 +201,36 @@ function envelope() {
   return g
 }
 
+function stormRun() {
+  const g=new THREE.Group()
+  const hullMat=glass(0x536da8,.98), trimMat=glass(ice,.95)
+  const hull=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),hullMat)
+  hull.scale.set(1.18,.31,.44); hull.position.set(-.45,.04,.15); g.add(hull)
+  const cabin=new THREE.Mesh(new RoundedBoxGeometry(.58,.48,.56,4,.07),glass(0x95a8e9,.98))
+  cabin.position.set(-.5,.35,.15); g.add(cabin)
+  const roof=new THREE.Mesh(new RoundedBoxGeometry(.67,.07,.64,4,.03),trimMat)
+  roof.position.set(-.5,.61,.15); g.add(roof)
+  const tower=new THREE.Mesh(new THREE.CylinderGeometry(.15,.3,1.65,32),glass(soft,.95))
+  tower.position.set(1.06,.55,-.48); g.add(tower)
+  for(const y of [.25,.78]) {
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(y>.5?.2:.25,y>.5?.22:.27,.16,32),glass(0xd38eae,.95))
+    band.position.set(1.06,y,-.48); g.add(band)
+  }
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,20,16),new THREE.MeshBasicMaterial({color:0xffdd9a}))
+  lamp.position.set(1.06,1.45,-.48); g.add(lamp)
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(.26,.21,24),trimMat)
+  cap.position.set(1.06,1.68,-.48); g.add(cap)
+  for(let j=0;j<3;j++) {
+    const pts:THREE.Vector3[]=[]
+    for(let i=0;i<=70;i++) {
+      const x=-1.85+i/70*3.7
+      pts.push(new THREE.Vector3(x,-.35-j*.08+Math.sin(x*4+j)*.055,-.7+j*.68))
+    }
+    g.add(tube(pts,.012,j===1?ice:violet))
+  }
+  return g
+}
+
 function coach() {
   const g=new THREE.Group()
   const body=glass(0x777fe8,.98), windows=glass(0x20386a,.97)
@@ -288,7 +318,7 @@ export function FlowField({ position, reduced, sceneId }: { position: React.RefO
       const l=new THREE.PointLight(color,power,20); l.position.set(x,y,z); scene.add(l)
     })
     const artwork: Record<string,()=>THREE.Group> = {
-      'panko-roadways':coach, 'misra-performance-gym':dumbbell, 'dune-circuit':circuit,
+      'dipanko-storm-run':stormRun, 'panko-roadways':coach, 'misra-performance-gym':dumbbell, 'dune-circuit':circuit,
       'text-creator':particles, 'stack-game':stack, 'simon-memory':pads, '3d-galaxy':galaxy,
     }
     const objects=[sculpture(),...featured.map(p=>(artwork[p.id]??orbit)()),new THREE.Group(),new THREE.Group(),new THREE.Group(),envelope()]
