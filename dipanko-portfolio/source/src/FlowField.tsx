@@ -231,6 +231,57 @@ function stormRun() {
   return g
 }
 
+function raceBike() {
+  const g=new THREE.Group()
+  const metal=glass(0x6275b2,.98), trim=glass(ice,.95)
+  const rubber=new THREE.MeshStandardMaterial({color:0x17213c,roughness:.72,metalness:.2})
+  const light=new THREE.MeshBasicMaterial({color:0x9cefff})
+  const accent=new THREE.MeshBasicMaterial({color:0xf09bbd})
+  const point=(x:number,y:number,z=0)=>new THREE.Vector3(x,y,z)
+  const rod=(a:THREE.Vector3,b:THREE.Vector3,r:number,mat:THREE.Material)=>{
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,a.distanceTo(b),16),mat)
+    mesh.position.copy(a).add(b).multiplyScalar(.5)
+    mesh.quaternion.setFromUnitVectors(point(0,1),b.clone().sub(a).normalize())
+    g.add(mesh)
+  }
+  for(const x of [-1.12,1.12]) {
+    const wheel=new THREE.Mesh(new THREE.TorusGeometry(.45,.115,16,48),rubber)
+    wheel.position.set(x,-.43,0);g.add(wheel)
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(.34,.032,12,48),trim)
+    rim.position.set(x,-.43,.03);g.add(rim)
+    for(let i=0;i<6;i++) {
+      const a=i*Math.PI/3
+      rod(point(x,-.43),point(x+.31*Math.cos(a),-.43+.31*Math.sin(a)),.018,metal)
+    }
+    rod(point(x,-.43,-.17),point(x,-.43,.17),.10,metal)
+  }
+  for(const z of [-.12,.12]) {
+    rod(point(-1.12,-.43,z),point(-.22,.03,z),.055,metal)
+    rod(point(1.12,-.43,z),point(.77,.43,z),.05,trim)
+    rod(point(-.22,.03,z),point(.77,.43,z),.06,metal)
+  }
+  const body=new THREE.Mesh(new RoundedBoxGeometry(1.05,.42,.51,4,.13),metal)
+  body.position.set(.02,.14,0);body.rotation.z=.17;g.add(body)
+  const seat=new THREE.Mesh(new RoundedBoxGeometry(.72,.13,.44,4,.06),rubber)
+  seat.position.set(-.61,.36,0);seat.rotation.z=-.12;g.add(seat)
+  const nose=new THREE.Mesh(new RoundedBoxGeometry(.36,.34,.45,4,.09),trim)
+  nose.position.set(.69,.43,0);nose.rotation.z=.3;g.add(nose)
+  rod(point(.76,.51,-.42),point(.76,.51,.42),.038,metal)
+  const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,20,12),light)
+  lamp.position.set(.88,.44,0);g.add(lamp)
+  const tail=new THREE.Mesh(new RoundedBoxGeometry(.12,.10,.32,3,.035),accent)
+  tail.position.set(-.98,.3,0);g.add(tail)
+  for(let j=0;j<3;j++) {
+    const pts:THREE.Vector3[]=[]
+    for(let i=0;i<=40;i++) {
+      const t=i/40
+      pts.push(point(-1.28-t*.72,-.38+j*.13+Math.sin(t*3)*.04,(j-1)*.12))
+    }
+    g.add(tube(pts,.009,j===1?ice:violet))
+  }
+  return g
+}
+
 function coach() {
   const g=new THREE.Group()
   const body=glass(0x777fe8,.98), windows=glass(0x20386a,.97)
@@ -318,6 +369,7 @@ export function FlowField({ position, reduced, sceneId }: { position: React.RefO
       const l=new THREE.PointLight(color,power,20); l.position.set(x,y,z); scene.add(l)
     })
     const artwork: Record<string,()=>THREE.Group> = {
+      'panko-race':raceBike,
       'dipanko-storm-run':stormRun, 'panko-roadways':coach, 'misra-performance-gym':dumbbell, 'dune-circuit':circuit,
       'text-creator':particles, 'stack-game':stack, 'simon-memory':pads, '3d-galaxy':galaxy,
     }
