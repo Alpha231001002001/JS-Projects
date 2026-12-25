@@ -11,6 +11,13 @@ const repo = 'https://github.com/Alpha231001002001/JS-Projects'
 
 export const projects = [
   {
+    id: 'misra-showcase', title: 'Misra Showcase', type: 'Interactive 3D studio',
+    description: 'An offline-first interactive studio featuring 13 3D objects, illuminated isometric scenes, a 24-floor office tower and a male and female anatomy atlas with selectable structures.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'Three.js', 'WebGL', 'SVG'],
+    demo: 'https://alpha231001002001.github.io/misra-showcase/',
+    source: 'https://github.com/Alpha231001002001/misra-showcase',
+  },
+  {
     id: 'panko-race', title: 'Panko Race', type: '3D arcade combat racer',
     description: 'A single-player 3D browser racer with aggressive AI rivals, five shuffled course layouts, selectable laps and distinct energy attacks for each bike.',
     stack: ['JavaScript', 'Three.js', 'WebGL', 'HTML', 'CSS'],
@@ -116,7 +123,7 @@ export const projects = [
   },
 ]
 
-export const featured = projects.slice(0, 9)
+export const featured = projects.slice(0, 10)
 
 export const scenes = [
   { id: 'home', label: 'Introduction' },

@@ -177,6 +177,48 @@ function galaxy() {
   return g
 }
 
+function showcase() {
+  const g=new THREE.Group()
+  const shell=glass(0x344b73,.97)
+  const roof=glass(0x7192bf,.95)
+  const warm=new THREE.MeshBasicMaterial({color:0xffbc72,transparent:true,opacity:.95})
+  const cool=new THREE.MeshBasicMaterial({color:0x70ddf1,transparent:true,opacity:.9})
+  const block=(size:[number,number,number], at:[number,number,number], mat:THREE.Material, radius=.035)=>{
+    const mesh=new THREE.Mesh(new RoundedBoxGeometry(...size,3,radius),mat)
+    mesh.position.set(...at);g.add(mesh);return mesh
+  }
+  block([2.9,.18,2.55],[0,-1.35,0],shell,.08)
+  block([2.7,.04,2.35],[0,-1.24,0],roof)
+  block([1.36,.2,1.16],[0,-1.1,0],roof)
+  block([1.22,2.18,1.04],[0,0,0],shell)
+  block([1,.36,.86],[0,1.25,0],shell)
+  block([1.1,.07,.96],[0,1.46,0],roof)
+  block([.55,.12,.5],[0,1.55,0],shell)
+  block([.035,.42,.035],[0,1.77,0],roof,.01)
+  const beacon=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),warm)
+  beacon.position.y=2;g.add(beacon)
+  const pane=new THREE.BoxGeometry(.12,.10,.018)
+  for(let floor=0;floor<13;floor++) {
+    for(let col=0;col<7;col++) {
+      if((floor*7+col*11)%9===0) continue
+      const window=new THREE.Mesh(pane,(floor+col)%5===0?cool:warm)
+      window.position.set(-.51+col*.17,-.98+floor*.16,.53);g.add(window)
+    }
+    for(let col=0;col<5;col++) {
+      if((floor*3+col*7)%8===0) continue
+      const window=new THREE.Mesh(pane,(floor+col)%4===0?cool:warm)
+      window.rotation.y=Math.PI/2
+      window.position.set(.62,-.98+floor*.16,-.4+col*.2);g.add(window)
+    }
+  }
+  for(let i=0;i<2;i++) {
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(1.62+i*.13,.012,8,100),
+      new THREE.MeshBasicMaterial({color:i?violet:ice,transparent:true,opacity:.75}))
+    ring.rotation.x=Math.PI/2;ring.position.y=-1.45-i*.08;g.add(ring)
+  }
+  return g
+}
+
 function orbit() {
   const g=new THREE.Group()
   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.65,2),glass(ink))
@@ -369,7 +411,7 @@ export function FlowField({ position, reduced, sceneId }: { position: React.RefO
       const l=new THREE.PointLight(color,power,20); l.position.set(x,y,z); scene.add(l)
     })
     const artwork: Record<string,()=>THREE.Group> = {
-      'panko-race':raceBike,
+      'misra-showcase':showcase, 'panko-race':raceBike,
       'dipanko-storm-run':stormRun, 'panko-roadways':coach, 'misra-performance-gym':dumbbell, 'dune-circuit':circuit,
       'text-creator':particles, 'stack-game':stack, 'simon-memory':pads, '3d-galaxy':galaxy,
     }
